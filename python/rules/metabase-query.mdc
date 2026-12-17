@@ -1,6 +1,6 @@
 ---
 name: metabase-query
-description: "Query TurnStay production data (recon, ledger, turnstay_api, treasury, money-mover, payouts, onboarding) read-only through Metabase. Use when a bug only reproduces in production, when local/dev data is unrepresentative, or to check what production actually contains before proposing a fix."
+description: "Query TurnStay production data (recon, ledger, turnstay_api, treasury, money-mover, payouts, onboarding, crm-api) read-only through Metabase. Use when a bug only reproduces in production, when local/dev data is unrepresentative, or to check what production actually contains before proposing a fix."
 alwaysApply: false
 ---
 
@@ -43,6 +43,7 @@ Confirm with `--databases`; ids have been stable:
 | 6 | Money Mover |
 | 7 | Payouts Read Replica |
 | 8 | Onboarding |
+| 9 | CRM API Read Replica |
 
 ## Credentials
 
@@ -70,6 +71,8 @@ relying on the working directory.
 - Onboarding (8) forces row-level security on its tenant tables. The
   `tenant_isolation` policies pass every row when `app.current_tenant` is unset,
   which it is in Metabase, so counts cover all tenants. Don't set it.
+- CRM API (9) holds people's names, emails, phone numbers and message bodies.
+  Count and group; don't select those columns.
 
 ## When This Earns Its Keep
 
